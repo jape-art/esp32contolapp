@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/userdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  jwt:
+    secret: "ShiXun_2024_JWT_Secret_Key_Must_Be_At_Least_256_Bits_Long_For_HMAC_SHA_Algorithm"
+    expiration-ms: 86400000  # 24 小时
+    remember-me-ms: 2592000000  # 30 天
+
+logging:
+  level:
+    root: INFO
+    com.example.userserver: DEBUG
